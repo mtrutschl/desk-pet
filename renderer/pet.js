@@ -25,6 +25,7 @@ let press = null;
 
 petEl.addEventListener('pointerdown', (e) => {
   if (e.button !== 0) return;
+  if (e.ctrlKey && window.deskpet.platform === 'darwin') return; // Control-click is a right-click on a Mac
   press = { x: e.screenX, y: e.screenY, dragging: false };
   petEl.setPointerCapture(e.pointerId);
 });

@@ -1,4 +1,6 @@
 * text=auto
 *.bat text eol=crlf
+*.command text eol=lf
 *.png binary
+*.icns binary
 *.ico binary

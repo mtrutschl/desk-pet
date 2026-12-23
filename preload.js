@@ -6,6 +6,8 @@ const listen = (channel) => (callback) => {
 };
 
 contextBridge.exposeInMainWorld('deskpet', {
+  platform: process.platform,
+
   getConfig: () => ipcRenderer.invoke('config:get'),
   setConfig: (patch) => ipcRenderer.invoke('config:set', patch),
   onConfig: listen('config:changed'),

@@ -1,10 +1,12 @@
 // Desk Pet - main process
 // Creates the pet window (top-right corner), the chat bubble, the settings
-// window and the tray icon, stores settings, and talks to the Claude API.
+// window and the tray (or Mac menu bar) icon, stores settings, and talks to the Claude API.
 
 const { app, BrowserWindow, ipcMain, screen, Menu, Tray, nativeImage, safeStorage, net, shell } = require('electron');
 const path = require('path');
 const fs = require('fs');
+
+const IS_MAC = process.platform === 'darwin';
 
 const SIZES = { small: 110, medium: 150, large: 200 };
 const CHAT = { width: 350, height: 470 };
@@ -97,7 +99,7 @@ function broadcast(channel, payload) {
   }
 }
 
-// ---------- API key (encrypted with Windows' built-in protection) ----------
+// ---------- API key (encrypted by Windows, or with a key kept in the Mac keychain) ----------
 
 function getApiKey() {
   try {
@@ -165,7 +167,7 @@ const webPreferences = () => ({
 // can still say "Electron", because Windows reads that from electron.exe.)
 // The installed app gets all this from its own shortcut.
 function setTaskbarDetails(win) {
-  if (app.isPackaged) return;
+  if (IS_MAC || app.isPackaged) return;
   win.setAppDetails({
     appId: APP_ID,
     appIconPath: path.join(__dirname, 'assets', 'icon.ico'),
@@ -173,6 +175,30 @@ function setTaskbarDetails(win) {
     relaunchCommand: `"${process.execPath}" "${__dirname}"`,
     relaunchDisplayName: 'Desk Pet'
   });
+}
+
+// Keep a window above the others. On a Mac it also follows the user to every
+// desktop and full-screen app. The Mac level is lower than on Windows because
+// 'screen-saver' would cover the menus there.
+function floatOnTop(win) {
+  if (!IS_MAC) {
+    win.setAlwaysOnTop(true, 'screen-saver');
+    return;
+  }
+  win.setAlwaysOnTop(true, 'floating');
+  win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true, skipTransformProcessType: true });
+}
+
+// The Mac version of "show on the taskbar". Without a Dock icon, Desk Pet
+// lives only in the menu bar.
+function updateDock() {
+  if (!IS_MAC) return;
+  if (!config.showInTaskbar) {
+    app.dock.hide();
+    return;
+  }
+  app.dock.show();
+  if (!app.isPackaged) app.dock.setIcon(path.join(__dirname, 'assets', 'icon-mac.png'));
 }
 
 function createPetWindow() {
@@ -187,11 +213,12 @@ function createPetWindow() {
     hasShadow: false,
     skipTaskbar: !config.showInTaskbar,
     alwaysOnTop: true,
+    acceptFirstMouse: true, // Mac: react to the first click even when another app is active
     title: 'Desk Pet',
-    icon: path.join(__dirname, 'assets', 'icon.ico'),
+    ...(IS_MAC ? {} : { icon: path.join(__dirname, 'assets', 'icon.ico') }),
     webPreferences: webPreferences()
   });
-  petWin.setAlwaysOnTop(true, 'screen-saver');
+  floatOnTop(petWin);
   setTaskbarDetails(petWin);
   petWin.loadFile(path.join(__dirname, 'renderer', 'pet.html'));
   petWin.on('closed', () => {
@@ -216,7 +243,7 @@ function createChatWindow() {
     title: 'Desk Pet Chat',
     webPreferences: webPreferences()
   });
-  chatWin.setAlwaysOnTop(true, 'screen-saver');
+  floatOnTop(chatWin);
   chatWin.loadFile(path.join(__dirname, 'renderer', 'chat.html'));
   chatWin.on('closed', () => {
     chatWin = null;
@@ -231,12 +258,14 @@ function toggleChat(forceOpen) {
     return;
   }
   chatWin.setBounds(chatBounds());
+  if (IS_MAC) app.focus({ steal: true });
   chatWin.show();
   chatWin.focus();
   chatWin.webContents.send('chat:opened');
 }
 
 function openSettings() {
+  if (IS_MAC) app.focus({ steal: true });
   if (settingsWin) {
     settingsWin.show();
     settingsWin.focus();
@@ -281,7 +310,10 @@ function applyConfig(patch) {
     petWin.setBounds(petBounds());
     if (chatWin && chatWin.isVisible()) chatWin.setBounds(chatBounds());
   }
-  if ('showInTaskbar' in patch && petWin) petWin.setSkipTaskbar(!config.showInTaskbar);
+  if ('showInTaskbar' in patch) {
+    if (IS_MAC) updateDock();
+    else if (petWin) petWin.setSkipTaskbar(!config.showInTaskbar);
+  }
   if ('openAtLogin' in patch && app.isPackaged) {
     app.setLoginItemSettings({ openAtLogin: config.openAtLogin });
   }
@@ -317,7 +349,7 @@ function menuTemplate() {
     },
     { label: 'Back to top-right corner', click: resetPosition },
     {
-      label: 'Show on the taskbar',
+      label: IS_MAC ? 'Show in the Dock' : 'Show on the taskbar',
       type: 'checkbox',
       checked: config.showInTaskbar,
       click: () => applyConfig({ showInTaskbar: !config.showInTaskbar })
@@ -327,12 +359,59 @@ function menuTemplate() {
   ];
 }
 
+// Mac shortcuts such as Cmd+V only work when the app has a menu that lists them.
+function buildAppMenu() {
+  if (!IS_MAC) return;
+  Menu.setApplicationMenu(
+    Menu.buildFromTemplate([
+      {
+        label: 'Desk Pet',
+        submenu: [
+          { label: 'Settings…', accelerator: 'Cmd+,', click: openSettings },
+          { type: 'separator' },
+          { role: 'hide', label: 'Hide Desk Pet' },
+          { role: 'hideOthers' },
+          { role: 'unhide' },
+          { type: 'separator' },
+          { role: 'quit', label: 'Quit Desk Pet' }
+        ]
+      },
+      { role: 'editMenu' },
+      {
+        label: 'Window',
+        submenu: [
+          {
+            label: 'Close',
+            accelerator: 'Cmd+W',
+            // Never closes the pet itself, because that would quit the app.
+            click: (_item, win) => {
+              if (win && win === settingsWin) settingsWin.close();
+              else if (win && win === chatWin) chatWin.hide();
+            }
+          }
+        ]
+      }
+    ])
+  );
+}
+
+function trayIcon() {
+  const image = nativeImage.createFromPath(path.join(__dirname, 'assets', 'icon.png'));
+  if (!IS_MAC) return image.resize({ width: 16, height: 16 });
+  const icon = nativeImage.createEmpty();
+  for (const scaleFactor of [1, 2]) {
+    const px = 20 * scaleFactor;
+    icon.addRepresentation({ scaleFactor, width: px, height: px, buffer: image.resize({ width: px, height: px, quality: 'best' }).toPNG() });
+  }
+  return icon;
+}
+
 function buildTray() {
   try {
     if (!tray) {
-      const icon = nativeImage.createFromPath(path.join(__dirname, 'assets', 'icon.png')).resize({ width: 16, height: 16 });
-      tray = new Tray(icon);
-      tray.on('click', () => toggleChat(true));
+      tray = new Tray(trayIcon());
+      // On a Mac, clicking the menu bar icon opens its menu instead.
+      if (!IS_MAC) tray.on('click', () => toggleChat(true));
     }
     tray.setToolTip(`${config.name} - Desk Pet`);
     tray.setContextMenu(Menu.buildFromTemplate(menuTemplate()));
@@ -470,16 +549,20 @@ function registerIpc() {
 
 // ---------- start ----------
 
-app.setAppUserModelId(APP_ID);
+if (!IS_MAC) app.setAppUserModelId(APP_ID);
 
 if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
   app.on('second-instance', () => toggleChat(true));
+  // Mac: clicking the Dock icon, or opening the app again while it is running.
+  app.on('activate', () => toggleChat(true));
 
   app.whenReady().then(() => {
     loadConfig();
     registerIpc();
+    buildAppMenu();
+    updateDock();
     createPetWindow();
     buildTray();
     screen.on('display-metrics-changed', () => {

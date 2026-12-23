@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="themes.css">
   <style>
     * { box-sizing: border-box; }
+    [data-platform="mac"] .win-only, [data-platform="win"] .mac-only { display: none; }
     body {
       margin: 0;
       font-family: "Segoe UI", "Nunito", system-ui, sans-serif;
@@ -165,7 +166,7 @@
         <li>Click <b>Create key</b>, name it "Desk Pet", and copy the key. It starts with <code>sk-ant-</code> and is only shown once.</li>
         <li>Paste it above and press Save.</li>
       </ol>
-      <p class="hint">Your key is stored on this computer only, encrypted by Windows, and is sent only to Anthropic's API.</p>
+      <p class="hint">Your key is stored on this computer only, encrypted <span class="win-only">by Windows</span><span class="mac-only">with your Mac's keychain</span>, and is sent only to Anthropic's API.</p>
 
       <label for="model">Model</label>
       <select id="model">
@@ -176,10 +177,11 @@
     </section>
 
     <section>
-      <h2>Windows</h2>
-      <label class="check"><input type="checkbox" id="taskbar"> Show Desk Pet on the taskbar</label>
-      <p class="hint">To keep it there after you quit, right-click its taskbar icon and choose <b>Pin to taskbar</b>.</p>
-      <label class="check"><input type="checkbox" id="login"> Start Desk Pet when I sign in to Windows</label>
+      <h2><span class="win-only">Windows</span><span class="mac-only">Mac</span></h2>
+      <label class="check"><input type="checkbox" id="taskbar"> <span class="win-only">Show Desk Pet on the taskbar</span><span class="mac-only">Show Desk Pet in the Dock</span></label>
+      <p class="hint win-only">To keep it there after you quit, right-click its taskbar icon and choose <b>Pin to taskbar</b>.</p>
+      <p class="hint mac-only">To keep it there after you quit, right-click its Dock icon and choose <b>Options</b>, then <b>Keep in Dock</b>. Its menu bar icon is always there.</p>
+      <label class="check"><input type="checkbox" id="login"> <span>Start Desk Pet when I sign in to <span class="win-only">Windows</span><span class="mac-only">my Mac</span></span></label>
       <p class="hint">This works in the installed app (see the README), not when running with <code>npm start</code>.</p>
     </section>
   </main>

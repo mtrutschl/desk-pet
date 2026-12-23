@@ -12,6 +12,9 @@ const THEMES = {
   midnight: '#23202e'
 };
 
+// Shows the wording for this system (see .mac-only and .win-only in settings.html).
+document.documentElement.dataset.platform = window.deskpet.platform === 'darwin' ? 'mac' : 'win';
+
 let config = null;
 
 const save = (patch) => window.deskpet.setConfig(patch);
