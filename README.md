@@ -38,6 +38,12 @@ npm start
 
 Your pet appears in the top-right corner. Right-click it and choose **Settings** to customize it.
 
+### Open it from Windows search
+
+Double-click `add-to-start-menu.bat` once. After that, press the Windows key, type "Desk Pet", and press Enter. No terminal window opens.
+
+If you move the project folder, run the script again. To undo it, right-click Desk Pet in the Start menu, choose **Open file location**, and delete the shortcut.
+
 ## Getting an API key
 
 The chat needs a Claude API key. The API is paid per use and is billed separately from a Claude subscription, so a Claude plan on its own does not include it.
@@ -70,6 +76,8 @@ This creates a Windows installer in the `dist` folder. The installer is not code
 ```
 main.js              windows, tray, settings storage, Claude API calls
 preload.js           the safe bridge between the windows and main.js
+start.bat            installs what is needed and starts the pet
+add-to-start-menu.bat  adds Desk Pet to Windows search
 renderer/
   pets.js            draws the pets and accessories (add new ones here)
   pets.css           pet animations
