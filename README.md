@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/chats.png" alt="Two chats side by side: Mochi the cat in the pink theme and Boo the ghost in the dark theme" width="420">
+  <img src="docs/chats.png" alt="Two chats side by side: Mochi the cat in the pink theme and Boo the ghost in the dark theme" width="630">
 </p>
 <p align="center"><sub>Every pet has its own look and personality. Example conversations.</sub></p>
 
@@ -80,7 +80,7 @@ npm start
 
 ## Make it yours
 
-<img src="docs/settings.png" alt="The settings window, with choices for pet, color and accessory" width="180" align="right">
+<img src="docs/settings.png" alt="The settings window, with choices for pet, color and accessory" width="270" align="right">
 
 - **Pets:** cat, dog, bunny, ghost
 - **Look:** any color, three sizes, and a bow, top hat, glasses, flower or crown
@@ -88,6 +88,8 @@ npm start
 - **Chat themes:** strawberry, mint, lavender, peach, midnight
 
 Right-click your pet and choose **Settings**. Changes show up straight away.
+
+<br clear="right">
 
 ## Getting an API key
 
