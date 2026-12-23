@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>Desk Pet Settings</title>
+  <link rel="stylesheet" href="pets.css">
+  <link rel="stylesheet" href="themes.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Nunito", system-ui, sans-serif;
+      font-size: 14px;
+      color: #4a3340;
+      background: #fff7f9;
+    }
+    .hero {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 20px;
+      background: #ffe3ea;
+      border-bottom: 2px solid #ffc2d1;
+    }
+    #preview { width: 92px; height: 92px; flex: none; }
+    .hero h1 { margin: 0; font-size: 20px; }
+    .hero p { margin: 2px 0 0; color: #a8899a; }
+    main { padding: 6px 20px 28px; }
+    section { padding: 16px 0; border-bottom: 2px dashed #ffd3dd; }
+    section:last-child { border-bottom: 0; }
+    h2 { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #d9486e; }
+    label { display: block; font-weight: 600; margin: 12px 0 6px; }
+    label:first-of-type { margin-top: 0; }
+    .hint { color: #a8899a; font-size: 13px; margin: 6px 0 0; line-height: 1.45; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .choice {
+      border: 2px solid #ffc2d1;
+      background: #fff;
+      border-radius: 14px;
+      padding: 6px 12px;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      text-transform: capitalize;
+    }
+    .choice:hover { border-color: #ff8fab; }
+    .choice[aria-pressed="true"] { border-color: #ff6f91; background: #ffe3ea; font-weight: 600; }
+    .choice.pet-choice { width: 86px; padding: 6px 6px 8px; text-align: center; }
+    .choice.pet-choice .pet { width: 60px; height: 60px; margin: 0 auto 2px; }
+    .choice.pet-choice .pet * { animation: none !important; }
+
+    .swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+      padding: 0;
+    }
+    .swatch[aria-pressed="true"] { outline: 3px solid #ff6f91; outline-offset: 2px; }
+    input[type="color"] { width: 38px; height: 34px; padding: 0; border: 2px solid #ffc2d1; border-radius: 10px; background: #fff; cursor: pointer; }
+
+    .theme { display: flex; align-items: center; gap: 7px; }
+    .theme i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.15); }
+
+    input[type="text"], input[type="password"], select, textarea {
+      width: 100%;
+      border: 2px solid #ffc2d1;
+      border-radius: 12px;
+      padding: 8px 11px;
+      font: inherit;
+      color: inherit;
+      background: #fff;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #ff6f91; }
+    textarea { resize: vertical; min-height: 62px; }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 16px;
+      background: #ff6f91;
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn.plain { background: #fff; color: #d9486e; border: 2px solid #ffc2d1; }
+    .keyrow { display: flex; gap: 8px; }
+    #keyStatus { font-weight: 600; margin: 0 0 8px; }
+    #keyStatus.ok { color: #2a9d74; }
+    #keyStatus.missing { color: #d9486e; }
+    ol { margin: 8px 0 0; padding-left: 20px; color: #6d5562; line-height: 1.55; }
+    .check { display: flex; align-items: center; gap: 8px; font-weight: 400; margin: 0; }
+    .check input { width: 17px; height: 17px; accent-color: #ff6f91; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div id="preview" class="pet"></div>
+    <div>
+      <h1 id="heroName"></h1>
+      <p>Changes save as you make them.</p>
+    </div>
+  </div>
+
+  <main>
+    <section>
+      <h2>Your pet</h2>
+      <label>Pet</label>
+      <div class="row" id="pets"></div>
+      <label>Color</label>
+      <div class="row" id="colors"></div>
+      <label>Accessory</label>
+      <div class="row" id="accessories"></div>
+    </section>
+
+    <section>
+      <h2>Name and personality</h2>
+      <label for="name">Name</label>
+      <input type="text" id="name" maxlength="24">
+      <label>Personality</label>
+      <div class="row" id="personalities"></div>
+      <label for="note">Anything else your pet should know?</label>
+      <textarea id="note" maxlength="500" placeholder="For example: call me Captain, and keep answers extra short."></textarea>
+    </section>
+
+    <section>
+      <h2>Size and position</h2>
+      <label>Size</label>
+      <div class="row" id="sizes"></div>
+      <label>Position</label>
+      <button class="btn plain" id="resetPos" type="button">Move back to the top-right corner</button>
+      <p class="hint">Drag your pet anywhere on screen. It remembers where you leave it.</p>
+    </section>
+
+    <section>
+      <h2>Chat bubble</h2>
+      <label>Theme</label>
+      <div class="row" id="themes"></div>
+    </section>
+
+    <section>
+      <h2>Claude</h2>
+      <p id="keyStatus"></p>
+      <label for="key">API key</label>
+      <div class="keyrow">
+        <input type="password" id="key" placeholder="sk-ant-…" autocomplete="off" spellcheck="false">
+        <button class="btn" id="saveKey" type="button">Save</button>
+      </div>
+      <p class="hint" id="keyMsg"></p>
+      <div id="removeWrap" hidden><button class="btn plain" id="removeKey" type="button" style="margin-top:8px">Remove saved key</button></div>
+
+      <label>How to get a key</label>
+      <ol>
+        <li>Open the <a href="#" id="keysLink">API keys page of the Claude Console</a> and sign in or create an account.</li>
+        <li>Add a little credit under billing. The API is paid per use and is separate from a Claude subscription.</li>
+        <li>Click <b>Create key</b>, name it "Desk Pet", and copy the key. It starts with <code>sk-ant-</code> and is only shown once.</li>
+        <li>Paste it above and press Save.</li>
+      </ol>
+      <p class="hint">Your key is stored on this computer only, encrypted by Windows, and is sent only to Anthropic's API.</p>
+
+      <label for="model">Model</label>
+      <select id="model">
+        <option value="claude-haiku-5-5">Claude Haiku 5.5 (fastest, lowest cost)</option>
+        <option value="claude-sonnet-5-6">Claude Sonnet 5.6 (balanced)</option>
+        <option value="claude-opus-5-6">Claude Opus 5.6 (most capable, highest cost)</option>
+      </select>
+    </section>
+
+    <section>
+      <h2>Startup</h2>
+      <label class="check"><input type="checkbox" id="login"> Start Desk Pet when I sign in to Windows</label>
+      <p class="hint">This works in the installed app (see the README), not when running with <code>npm start</code>.</p>
+    </section>
+  </main>
+
+  <script src="pets.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

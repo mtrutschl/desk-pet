@@ -1,0 +1,81 @@
+/* Pet animations, shared by the pet window, the chat header and the settings preview. */
+
+.pet svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* gentle breathing */
+.pet .bob {
+  transform-origin: 100px 190px;
+  animation: pet-breathe 3.2s ease-in-out infinite;
+}
+@keyframes pet-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.02, 0.975); }
+}
+
+/* blinking */
+.pet .eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pet-blink 4.6s infinite;
+}
+@keyframes pet-blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+
+/* wagging tails */
+.pet .tail {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  animation: pet-wag 1.5s ease-in-out infinite alternate;
+}
+@keyframes pet-wag {
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(9deg); }
+}
+
+/* the ghost hovers */
+.pet .floaty {
+  animation: pet-float 3s ease-in-out infinite;
+}
+@keyframes pet-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* happy eyes (shown after a click or a reply) */
+.pet .eyes-happy { display: none; }
+.pet.happy .eyes-open { display: none; }
+.pet.happy .eyes-happy { display: inline; }
+
+/* a little hop when clicked */
+.pet.bounce svg {
+  animation: pet-bounce 0.55s ease;
+}
+@keyframes pet-bounce {
+  0% { transform: translateY(0) scale(1, 1); }
+  25% { transform: translateY(3px) scale(1.06, 0.92); }
+  55% { transform: translateY(-5px) scale(0.96, 1.05); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+/* swaying while waiting for a reply */
+.pet.thinking svg {
+  transform-origin: 50% 90%;
+  animation: pet-think 1s ease-in-out infinite;
+}
+@keyframes pet-think {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet .bob, .pet .eye, .pet .tail, .pet .floaty, .pet.bounce svg, .pet.thinking svg {
+    animation: none;
+  }
+}

@@ -1,0 +1,73 @@
+/* Chat bubble themes. To add one, copy a block, rename it, and add the
+   name to THEMES in main.js and settings.js. */
+
+:root,
+[data-theme="strawberry"] {
+  --card: #fff7f9;
+  --header: #ffd9e2;
+  --accent: #ff6f91;
+  --accent-ink: #ffffff;
+  --text: #4a3340;
+  --muted: #a8899a;
+  --pet-bubble: #ffe6ec;
+  --user-bubble: #ff6f91;
+  --user-ink: #ffffff;
+  --border: #ffc2d1;
+  --input: #ffffff;
+}
+
+[data-theme="mint"] {
+  --card: #f4fffa;
+  --header: #c9f2e1;
+  --accent: #2fb98a;
+  --accent-ink: #ffffff;
+  --text: #24493c;
+  --muted: #7aa898;
+  --pet-bubble: #dcf7ec;
+  --user-bubble: #2fb98a;
+  --user-ink: #ffffff;
+  --border: #a9e6cf;
+  --input: #ffffff;
+}
+
+[data-theme="lavender"] {
+  --card: #faf7ff;
+  --header: #e2d7fb;
+  --accent: #8b6fe0;
+  --accent-ink: #ffffff;
+  --text: #3b3058;
+  --muted: #9a8fb8;
+  --pet-bubble: #ece4fd;
+  --user-bubble: #8b6fe0;
+  --user-ink: #ffffff;
+  --border: #cfc0f5;
+  --input: #ffffff;
+}
+
+[data-theme="peach"] {
+  --card: #fffaf3;
+  --header: #ffe0c2;
+  --accent: #f08a4b;
+  --accent-ink: #ffffff;
+  --text: #513624;
+  --muted: #b3937c;
+  --pet-bubble: #ffecd9;
+  --user-bubble: #f08a4b;
+  --user-ink: #ffffff;
+  --border: #ffcfa3;
+  --input: #ffffff;
+}
+
+[data-theme="midnight"] {
+  --card: #23202e;
+  --header: #2f2b3f;
+  --accent: #b79cff;
+  --accent-ink: #1d1a27;
+  --text: #ece8f7;
+  --muted: #9089a6;
+  --pet-bubble: #34304a;
+  --user-bubble: #b79cff;
+  --user-ink: #1d1a27;
+  --border: #443f5c;
+  --input: #2b2839;
+}

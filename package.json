@@ -1,0 +1,34 @@
+{
+  "name": "desk-pet",
+  "productName": "Desk Pet",
+  "version": "0.1.0",
+  "description": "A cute, customizable desk pet that lives in the corner of your screen and chats with you using Claude.",
+  "main": "main.js",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.deskpet.app",
+    "productName": "Desk Pet",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    }
+  }
+}

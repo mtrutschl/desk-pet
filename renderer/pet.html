@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>Desk Pet</title>
+  <link rel="stylesheet" href="pets.css">
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: transparent;
+      overflow: hidden;
+      user-select: none;
+    }
+    #pet {
+      position: absolute;
+      inset: 5px;
+      cursor: pointer;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.22));
+      transition: transform 0.15s ease;
+      touch-action: none;
+    }
+    #pet:hover { transform: scale(1.04); }
+    #pet.dragging { cursor: grabbing; transform: scale(1.04) rotate(-3deg); }
+  </style>
+</head>
+<body>
+  <div id="pet" class="pet" title="Click to chat. Drag to move. Right-click for more."></div>
+  <script src="pets.js"></script>
+  <script src="pet.js"></script>
+</body>
+</html>
