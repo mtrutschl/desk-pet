@@ -29,7 +29,8 @@
     ],
     "win": {
       "target": "nsis",
-      "icon": "assets/icon.ico"
+      "icon": "assets/icon.ico",
+      "artifactName": "Desk-Pet-Windows.${ext}"
     },
     "mac": {
       "target": "dmg",
@@ -39,7 +40,8 @@
       "hardenedRuntime": false,
       "extendInfo": {
         "LSUIElement": true
-      }
+      },
+      "artifactName": "Desk-Pet-Mac-${arch}.${ext}"
     }
   }
 }

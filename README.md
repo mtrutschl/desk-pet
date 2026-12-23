@@ -44,40 +44,57 @@ Desk Pet runs on **Windows 10 and 11** and on **macOS 13 (Ventura) or newer**. Y
 
 ### Windows
 
-1. **Install Node.js.** Download the LTS version from [nodejs.org](https://nodejs.org), run the installer, and keep the default options. Already have it? You need version 22.12 or newer.
-2. **Download Desk Pet.** Click the green **Code** button at the top of this page, then **Download ZIP**.
-3. **Unzip it.** Right-click the downloaded file and choose **Extract All**. Don't skip this: it won't run from inside the ZIP.
-4. **Start it.** Open the extracted folder and double-click `start.bat`. If Windows shows a warning, choose **More info**, then **Run anyway**. The first run takes a minute or two while it downloads what it needs.
-5. **Say hi.** Your pet appears in the top-right corner of your screen.
+1. **Download it:** [**Desk Pet for Windows**](https://github.com/mtrutschl/desk-pet/releases/latest/download/Desk-Pet-Windows.exe)
+2. **Open the file.** If Windows shows a "Windows protected your PC" warning, choose **More info**, then **Run anyway**.
+3. **Say hi.** Your pet appears in the top-right corner of your screen.
 
-Next time, just double-click `start.bat` again, or [add it to Windows search](#keep-it-close).
+Next time, search for "Desk Pet" in the Start menu.
 
 ### Mac
 
-1. **Install Node.js.** Download the LTS version from [nodejs.org](https://nodejs.org), open the installer, and keep the default options. Already have it? You need version 22.12 or newer.
-2. **Download Desk Pet.** Click the green **Code** button at the top of this page, then **Download ZIP**.
-3. **Unzip it.** Double-click the downloaded file. Safari may have done this for you already.
-4. **Start it.** Open the `desk-pet-main` folder and double-click `start.command`. The first time, your Mac will probably block it: [here is how to allow it](#if-your-mac-blocks-it). The first run takes a minute or two while it downloads what it needs.
-5. **Say hi.** Your pet appears in the top-right corner of your screen, with a small icon in the menu bar. Keep the Terminal window open while you use it.
+1. **Download it** for your kind of Mac. Not sure? Open the Apple menu and choose **About This Mac**.
+   - [**Desk Pet for Apple chips**](https://github.com/mtrutschl/desk-pet/releases/latest/download/Desk-Pet-Mac-Apple-chip.dmg) (M1 or newer)
+   - [**Desk Pet for Intel Macs**](https://github.com/mtrutschl/desk-pet/releases/latest/download/Desk-Pet-Mac-Intel.dmg)
+2. **Open the file** and drag Desk Pet to your Applications folder.
+3. **Open Desk Pet** from Applications. The first time, your Mac will probably block it: [here is how to allow it](#if-your-mac-blocks-it).
+4. **Say hi.** Your pet appears in the top-right corner of your screen, with a small icon in the menu bar.
 
-Next time, just double-click `start.command` again, or [add it to your Applications folder](#keep-it-close) so you don't need the Terminal window.
+Next time, press Command+Space and search for "Desk Pet".
 
 #### If your Mac blocks it
 
-Macs block downloaded files that don't come from a registered Apple developer. To allow `start.command`:
+Macs block downloaded apps that don't come from a registered Apple developer. To allow Desk Pet:
 
-1. Double-click it once, then close the warning with **Done** (not **Move to Trash**).
-2. Open **System Settings**, choose **Privacy & Security**, and scroll down to the message about `start.command`.
+1. Open it once, then close the warning with **Done** (not **Move to Trash**).
+2. Open **System Settings**, choose **Privacy & Security**, and scroll down to the message about Desk Pet.
 3. Click **Open Anyway** and confirm.
 
-You need to do this once for each `.command` file you open. If your Mac asks to let Terminal use your Downloads folder, choose **Allow**.
+You only need to do this once for each version you download.
 
 ### Chatting
 
 To chat, your pet needs a [Claude API key](#getting-an-api-key). Without one it still keeps you company; it just can't talk.
 
+### Updating
+
+Quit Desk Pet, then download the newest version and install it the same way. On a Mac, choose **Replace** when asked. Your pet and settings are kept.
+
 <details>
-<summary><b>Prefer the terminal?</b></summary>
+<summary><b>Run it from the code instead</b></summary>
+
+<br>
+
+You need [Node.js](https://nodejs.org) 22.12 or newer; the LTS version is fine.
+
+1. Click the green **Code** button at the top of this page, then **Download ZIP**.
+2. Unzip it. On Windows, right-click it and choose **Extract All**; it won't run from inside the ZIP.
+3. Open the `desk-pet-main` folder and double-click `start.bat` on Windows or `start.command` on a Mac. The first run takes a minute or two while it downloads what it needs. If your Mac blocks the file, [allow it](#if-your-mac-blocks-it) the same way as the app.
+
+On a Mac, keep the Terminal window open while you use it.
+
+To find this copy in search, double-click `add-to-start-menu.bat` on Windows (run it again if you move the folder), or `add-to-applications.command` on a Mac (run it again after downloading a newer version).
+
+Or in a terminal:
 
 ```
 git clone https://github.com/mtrutschl/desk-pet.git
@@ -94,25 +111,23 @@ npm start
 
 | I want to... | Do this |
 | --- | --- |
-| **Open it from Windows search** | Double-click `add-to-start-menu.bat` once, then search for "Desk Pet". Run it again if you move the folder. |
 | **See it on the taskbar** | Turn on **Show Desk Pet on the taskbar** in Settings. To keep the icon after you quit, right-click it and choose **Pin to taskbar**. |
-| **Start it with Windows** | [Build the installer](#build-an-installer), install the app, then turn on **Start Desk Pet when I sign in to Windows** in Settings. |
+| **Start it with Windows** | Turn on **Start Desk Pet when I sign in to Windows** in Settings. |
 
 **On a Mac**
 
 | I want to... | Do this |
 | --- | --- |
-| **Open it from Spotlight** | Double-click `add-to-applications.command` once, then press Command+Space and search for "Desk Pet". Run it again after downloading a newer version. |
 | **See it in the Dock** | Turn on **Show Desk Pet in the Dock** in Settings. To keep the icon after you quit, right-click it and choose **Options**, then **Keep in Dock**. |
-| **Start it with your Mac** | Add it to Applications as above and open it from there, then turn on **Start Desk Pet when I sign in to my Mac** in Settings. |
+| **Start it with your Mac** | Turn on **Start Desk Pet when I sign in to my Mac** in Settings. |
 
 <details>
 <summary><b>Small print</b></summary>
 
-- **Windows:** to remove Desk Pet from search, right-click it in the Start menu, choose **Open file location**, and delete the shortcut.
+- **Windows:** to remove Desk Pet, quit it and uninstall it in **Settings**, under **Apps**. If you added a search shortcut with `add-to-start-menu.bat`, right-click it in the Start menu, choose **Open file location**, and delete it.
 - **Windows:** apps are not allowed to pin themselves to the taskbar, so that last click is yours.
 - **Mac:** to remove Desk Pet, quit it and drag it from Applications to the Trash.
-- When running from this folder, the taskbar or Dock label may say "Electron" on hover. The installed app says "Desk Pet".
+- Starting with your computer only works in the installed app. When running from the code, the taskbar or Dock label may say "Electron" on hover. The installed app says "Desk Pet".
 
 </details>
 
@@ -155,9 +170,9 @@ npm run dist
 
 You'll find the installer in the `dist` folder. You get one for the system you are on: an `.exe` on Windows, or a `.dmg` on a Mac.
 
-**Windows:** it is not code-signed, so Windows shows a "Windows protected your PC" warning the first time. Choose **More info**, then **Run anyway**.
+The installers are not code-signed, so other people see the warnings described in [How to install](#how-to-install). A `.dmg` works on Macs with the same kind of chip (Apple or Intel) as yours.
 
-**Mac:** open the `.dmg` and drag Desk Pet to Applications. It is not signed by a registered Apple developer, so anyone who downloads it from you has to [allow it](#if-your-mac-blocks-it) the first time. It works on Macs with the same kind of chip (Apple or Intel) as yours.
+**Making a release:** raise `version` in `package.json`, then open **Actions** on GitHub, choose **Build installers**, and press **Run workflow**. GitHub builds every installer and puts them in a draft on the Releases page. Try them, then press **Publish release**.
 
 ## Contributing
 
@@ -190,6 +205,7 @@ renderer/
   settings.html, settings.js   the settings window
 assets/                  app icon
 docs/                    images for this page
+.github/                 builds the installers and the draft release
 ```
 
 </details>
