@@ -1,0 +1,122 @@
+# Builds the Windows and Mac installers and puts them in a draft release.
+# Nobody else sees the draft until you open it on GitHub and press Publish.
+#
+# To make a new release: raise "version" in package.json, then go to
+# Actions > Build installers > Run workflow.
+name: Build installers
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['release-**'] # also build while a release is being prepared
+  pull_request: # only builds and tests; does not touch releases
+
+permissions:
+  contents: read
+
+concurrency:
+  group: installers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run dist -- --win --x64 --publish never
+      - name: Install it and check that the pet appears
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Start-Process -Wait dist\Desk-Pet-Windows.exe -ArgumentList '/S'
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Desk Pet.exe' | Select-Object -First 1
+          if (-not $exe) { throw 'Desk Pet was not installed.' }
+          Start-Process $exe.FullName
+          Start-Sleep 12
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $image = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($image).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          $image.Save("$pwd\windows-screenshot.png")
+          $titles = (Get-Process 'Desk Pet').MainWindowTitle | Where-Object { $_ }
+          Write-Host "Windows: $titles"
+          # A crash at startup shows a window called "Error" instead.
+          if ($titles -notcontains 'Desk Pet') { throw 'The pet window did not open.' }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: windows-screenshot
+          path: windows-screenshot.png
+      - uses: actions/upload-artifact@v7
+        with:
+          name: installer-windows
+          path: dist/Desk-Pet-Windows.exe
+          if-no-files-found: error
+
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run dist -- --mac --arm64 --x64 --publish never
+      - name: Check the apps
+        run: |
+          codesign --verify --deep --strict "dist/mac-arm64/Desk Pet.app"
+          codesign --verify --deep --strict "dist/mac/Desk Pet.app"
+          "dist/mac-arm64/Desk Pet.app/Contents/MacOS/Desk Pet" &
+          pid=$!
+          sleep 8
+          kill $pid # fails if the app has already stopped
+      - name: Give the files clear names
+        run: |
+          mv dist/Desk-Pet-Mac-arm64.dmg dist/Desk-Pet-Mac-Apple-chip.dmg
+          mv dist/Desk-Pet-Mac-x64.dmg dist/Desk-Pet-Mac-Intel.dmg
+      - uses: actions/upload-artifact@v7
+        with:
+          name: installer-mac
+          path: dist/Desk-Pet-Mac-*.dmg
+          if-no-files-found: error
+
+  draft-release:
+    if: github.event_name != 'pull_request'
+    needs: [windows, mac]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: installer-*
+          merge-multiple: true
+          path: installers
+      - name: Create or refresh the draft
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          tag="v$version"
+          state="$(gh release list --limit 100 --json tagName,isDraft --jq ".[] | select(.tagName == \"$tag\") | .isDraft")"
+          if [ "$state" = "false" ]; then
+            echo "::error::$tag is already published. Raise the version in package.json first."
+            exit 1
+          fi
+          if [ "$state" = "true" ]; then
+            gh release upload "$tag" installers/* --clobber
+            gh release edit "$tag" --draft --target "$GITHUB_SHA"
+          else
+            gh release create "$tag" installers/* --draft --target "$GITHUB_SHA" \
+              --title "Desk Pet $version" --notes-file .github/release-notes.md
+          fi
