@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Desk Pet: a tiny friend for your Windows desktop, with a cat, dog, bunny and ghost">
+<style>
+/* gentle breathing */
+.pet .bob {
+  transform-origin: 100px 190px;
+  animation: pet-breathe 3.2s ease-in-out infinite;
+}
+@keyframes pet-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.02, 0.975); }
+}
+
+/* blinking */
+.pet .eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pet-blink 4.6s infinite;
+}
+@keyframes pet-blink {
+  0%, 93%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+
+/* wagging tails */
+.pet .tail {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  animation: pet-wag 1.5s ease-in-out infinite alternate;
+}
+@keyframes pet-wag {
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(9deg); }
+}
+
+/* the ghost hovers */
+.pet .floaty {
+  animation: pet-float 3s ease-in-out infinite;
+}
+@keyframes pet-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* happy eyes (shown after a click or a reply) */
+.pet .eyes-happy { display: none; }
+.pet.happy .eyes-open { display: none; }
+.pet.happy .eyes-happy { display: inline; }
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.d1 *{animation-delay:-.9s}.d2 *{animation-delay:-1.7s}.d3 *{animation-delay:-2.6s}
+.star{animation:tw 3s ease-in-out infinite}@keyframes tw{0%,100%{opacity:.25}50%{opacity:.9}}
+text{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+</style>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2145"/><stop offset=".55" stop-color="#5a3d86"/><stop offset="1" stop-color="#e0708f"/></linearGradient>
+<clipPath id="r"><rect width="1200" height="420" rx="28"/></clipPath></defs>
+<g clip-path="url(#r)"><rect width="1200" height="420" fill="url(#bg)"/>
+<circle class="star" style="animation-delay:-0s" cx="60" cy="60" r="2.5" fill="#fff"/><circle class="star" style="animation-delay:-0.6s" cx="170" cy="150" r="2" fill="#fff"/><circle class="star" style="animation-delay:-1.2s" cx="300" cy="40" r="2" fill="#fff"/><circle class="star" style="animation-delay:-1.7999999999999998s" cx="500" cy="95" r="2.5" fill="#fff"/><circle class="star" style="animation-delay:-2.4s" cx="560" cy="40" r="2" fill="#fff"/><circle class="star" style="animation-delay:-3s" cx="705" cy="70" r="2.5" fill="#fff"/><circle class="star" style="animation-delay:-3.5999999999999996s" cx="830" cy="35" r="2" fill="#fff"/><circle class="star" style="animation-delay:-4.2s" cx="1010" cy="60" r="2.5" fill="#fff"/><circle class="star" style="animation-delay:-4.8s" cx="1130" cy="40" r="2" fill="#fff"/><circle class="star" style="animation-delay:-5.3999999999999995s" cx="1150" cy="170" r="2.5" fill="#fff"/><circle class="star" style="animation-delay:-6s" cx="40" cy="230" r="2" fill="#fff"/><circle class="star" style="animation-delay:-6.6s" cx="620" cy="170" r="2" fill="#fff"/>
+<rect y="376" width="1200" height="44" fill="#1b1530" opacity=".55"/>
+<text x="70" y="180" font-size="92" font-weight="800" fill="#fff" letter-spacing="-2">Desk Pet</text>
+<text x="74" y="228" font-size="27" fill="#f3e6ff">A tiny friend for your Windows desktop.</text>
+<text x="74" y="264" font-size="27" fill="#ffd1dc">Click it. Chat with it. Powered by Claude.</text>
+<g><rect x="740" y="92" width="290" height="66" rx="24" fill="#fff"/><path d="M800 154 l-14 32 l42 -32 z" fill="#fff"/><text x="885" y="133" font-size="23" font-weight="600" fill="#4a3340" text-anchor="middle">Hi! Need a paw?</text></g>
+<g class="pet d0"><svg x="610" y="196" width="190" height="190" overflow="visible" viewBox="-6 -6 212 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="cat"><g class="bob">
+        <path class="tail" d="M152 168 q42 -4 30 -46" fill="none" stroke="#d1af87" stroke-width="13" stroke-linecap="round"/>
+        <g fill="#ffd6a5" stroke="#d1af87" stroke-width="3" stroke-linejoin="round">
+          <path d="M46 98 L50 36 L98 70 Z"/>
+          <path d="M154 98 L150 36 L102 70 Z"/>
+        </g>
+        <path d="M57 84 L59 52 L83 70 Z" fill="#ff9fb5"/>
+        <path d="M143 84 L141 52 L117 70 Z" fill="#ff9fb5"/>
+        <ellipse cx="100" cy="126" rx="68" ry="60" fill="#ffd6a5" stroke="#d1af87" stroke-width="3"/>
+        <ellipse cx="74" cy="183" rx="15" ry="8" fill="#ffe8ce" stroke="#d1af87" stroke-width="2.5"/>
+        <ellipse cx="126" cy="183" rx="15" ry="8" fill="#ffe8ce" stroke="#d1af87" stroke-width="2.5"/>
+        
+      <g class="eyes-open">
+        <g class="eye"><ellipse cx="77" cy="120" rx="7" ry="9" fill="#3d2f3a"/><circle cx="79.5" cy="117" r="2.6" fill="#fff"/></g>
+        <g class="eye"><ellipse cx="123" cy="120" rx="7" ry="9" fill="#3d2f3a"/><circle cx="125.5" cy="117" r="2.6" fill="#fff"/></g>
+      </g>
+      <g class="eyes-happy" fill="none" stroke="#3d2f3a" stroke-width="4" stroke-linecap="round">
+        <path d="M69 123 q8 -11 16 0"/>
+        <path d="M115 123 q8 -11 16 0"/>
+      </g>
+      <ellipse cx="62" cy="135" rx="9" ry="5.5" fill="#ff9fb5" opacity="0.75"/>
+      <ellipse cx="138" cy="135" rx="9" ry="5.5" fill="#ff9fb5" opacity="0.75"/>
+        <path d="M96 128 h8 l-4 4.5 z" fill="#ff9fb5" stroke="#ff9fb5" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M91 134 q4.5 6 9 0 q4.5 6 9 0" fill="none" stroke="#3d2f3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <g stroke="#d1af87" stroke-width="2.5" stroke-linecap="round">
+          <path d="M40 126 h-16 M41 136 l-15 5 M160 126 h16 M159 136 l15 5"/>
+        </g><g transform="translate(138 78) rotate(18)">
+          <path d="M0 0 L-19 -12 Q-24 0 -19 12 Z" fill="#ff6f91" stroke="#d9486e" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M0 0 L19 -12 Q24 0 19 12 Z" fill="#ff6f91" stroke="#d9486e" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle r="6" fill="#ff8fab" stroke="#d9486e" stroke-width="2.5"/></g></g></svg></g><g class="pet d1"><svg x="752" y="196" width="190" height="190" overflow="visible" viewBox="-6 -6 212 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="dog"><g class="bob">
+        <path class="tail" d="M158 160 q26 -8 24 -34" fill="none" stroke="#9bb8d0" stroke-width="12" stroke-linecap="round"/>
+        <ellipse cx="100" cy="126" rx="68" ry="60" fill="#bde0fe" stroke="#9bb8d0" stroke-width="3"/>
+        <ellipse class="ear ear-l" cx="38" cy="112" rx="17" ry="38" transform="rotate(14 38 112)" fill="#8198ad" stroke="#9bb8d0" stroke-width="3"/>
+        <ellipse class="ear ear-r" cx="162" cy="112" rx="17" ry="38" transform="rotate(-14 162 112)" fill="#8198ad" stroke="#9bb8d0" stroke-width="3"/>
+        <ellipse cx="127" cy="113" rx="19" ry="21" fill="#8198ad" opacity="0.55"/>
+        <ellipse cx="74" cy="183" rx="15" ry="8" fill="#e5f3ff" stroke="#9bb8d0" stroke-width="2.5"/>
+        <ellipse cx="126" cy="183" rx="15" ry="8" fill="#e5f3ff" stroke="#9bb8d0" stroke-width="2.5"/>
+        <ellipse cx="100" cy="142" rx="27" ry="20" fill="#e5f3ff"/>
+        
+      <g class="eyes-open">
+        <g class="eye"><ellipse cx="74" cy="114" rx="7" ry="9" fill="#3d2f3a"/><circle cx="76.5" cy="111" r="2.6" fill="#fff"/></g>
+        <g class="eye"><ellipse cx="126" cy="114" rx="7" ry="9" fill="#3d2f3a"/><circle cx="128.5" cy="111" r="2.6" fill="#fff"/></g>
+      </g>
+      <g class="eyes-happy" fill="none" stroke="#3d2f3a" stroke-width="4" stroke-linecap="round">
+        <path d="M66 117 q8 -11 16 0"/>
+        <path d="M118 117 q8 -11 16 0"/>
+      </g>
+      <ellipse cx="59" cy="129" rx="9" ry="5.5" fill="#ff9fb5" opacity="0.75"/>
+      <ellipse cx="141" cy="129" rx="9" ry="5.5" fill="#ff9fb5" opacity="0.75"/>
+        <path d="M95 157 q5 13 10 0 z" fill="#ff9fb5" stroke="#e8809a" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="100" cy="132" rx="9" ry="6.5" fill="#3d2f3a"/>
+        <path d="M100 138 v7 M89 147 q5.5 6 11 0 q5.5 6 11 0" fill="none" stroke="#3d2f3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="rgba(255,255,255,0.28)" stroke="#3d2f3a" stroke-width="3.5">
+          <circle cx="74" cy="114" r="15"/>
+          <circle cx="126" cy="114" r="15"/>
+          <path d="M89 114 h22" fill="none"/></g></g></svg></g><g class="pet d2"><svg x="892" y="196" width="190" height="190" overflow="visible" viewBox="-6 -6 212 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="bunny"><g class="bob">
+        <circle cx="158" cy="166" r="13" fill="#fff" stroke="#d19fab" stroke-width="2.5"/>
+        <g class="ear ear-l" transform="rotate(-9 76 92)">
+          <ellipse cx="76" cy="50" rx="16" ry="44" fill="#ffc2d1" stroke="#d19fab" stroke-width="3"/>
+          <ellipse cx="76" cy="54" rx="7.5" ry="31" fill="#ff9fb5"/>
+        </g>
+        <g class="ear ear-r" transform="rotate(9 124 92)">
+          <ellipse cx="124" cy="50" rx="16" ry="44" fill="#ffc2d1" stroke="#d19fab" stroke-width="3"/>
+          <ellipse cx="124" cy="54" rx="7.5" ry="31" fill="#ff9fb5"/>
+        </g>
+        <ellipse cx="100" cy="130" rx="66" ry="57" fill="#ffc2d1" stroke="#d19fab" stroke-width="3"/>
+        <ellipse cx="74" cy="184" rx="16" ry="8" fill="#ffe1e8" stroke="#d19fab" stroke-width="2.5"/>
+        <ellipse cx="126" cy="184" rx="16" ry="8" fill="#ffe1e8" stroke="#d19fab" stroke-width="2.5"/>
+        
+      <g class="eyes-open">
+        <g class="eye"><ellipse cx="77" cy="124" rx="7" ry="9" fill="#3d2f3a"/><circle cx="79.5" cy="121" r="2.6" fill="#fff"/></g>
+        <g class="eye"><ellipse cx="123" cy="124" rx="7" ry="9" fill="#3d2f3a"/><circle cx="125.5" cy="121" r="2.6" fill="#fff"/></g>
+      </g>
+      <g class="eyes-happy" fill="none" stroke="#3d2f3a" stroke-width="4" stroke-linecap="round">
+        <path d="M69 127 q8 -11 16 0"/>
+        <path d="M115 127 q8 -11 16 0"/>
+      </g>
+      <ellipse cx="62" cy="139" rx="9" ry="5.5" fill="#ff9fb5" opacity="0.75"/>
+      <ellipse cx="138" cy="139" rx="9" ry="5.5" fill="#ff9fb5" opacity="0.75"/>
+        <rect x="95.5" y="143" width="9" height="8" rx="2" fill="#fff" stroke="#3d2f3a" stroke-width="1.8"/>
+        <ellipse cx="100" cy="133" rx="5" ry="3.6" fill="#ff9fb5"/>
+        <path d="M100 137 v4 M92 142 q4 5 8 0 q4 5 8 0" fill="none" stroke="#3d2f3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(56 87)">
+          <circle cx="0" cy="-10" r="8" transform="rotate(0)" fill="#fff" stroke="#f3a7c0" stroke-width="2"/><circle cx="0" cy="-10" r="8" transform="rotate(72)" fill="#fff" stroke="#f3a7c0" stroke-width="2"/><circle cx="0" cy="-10" r="8" transform="rotate(144)" fill="#fff" stroke="#f3a7c0" stroke-width="2"/><circle cx="0" cy="-10" r="8" transform="rotate(216)" fill="#fff" stroke="#f3a7c0" stroke-width="2"/><circle cx="0" cy="-10" r="8" transform="rotate(288)" fill="#fff" stroke="#f3a7c0" stroke-width="2"/>
+          <circle r="6.5" fill="#ffd166" stroke="#e9b13c" stroke-width="2"/></g></g></svg></g><g class="pet d3"><svg x="1022" y="196" width="190" height="190" overflow="visible" viewBox="-6 -6 212 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ghost"><g class="bob">
+        <ellipse cx="100" cy="192" rx="46" ry="5" fill="#000" opacity="0.12"/>
+        <g class="floaty">
+          <ellipse cx="38" cy="126" rx="11" ry="8" transform="rotate(-25 38 126)" fill="#f1f0f5" stroke="#c1c0c4" stroke-width="3"/>
+          <ellipse cx="162" cy="126" rx="11" ry="8" transform="rotate(25 162 126)" fill="#f1f0f5" stroke="#c1c0c4" stroke-width="3"/>
+          <path d="M40 112 C40 58 68 38 100 38 C132 38 160 58 160 112 L160 172 q-10 13 -20 0 q-10 -13 -20 0 q-10 13 -20 0 q-10 -13 -20 0 q-10 13 -20 0 q-10 -13 -20 0 Z"
+            fill="#f1f0f5" stroke="#c1c0c4" stroke-width="3" stroke-linejoin="round"/>
+          
+      <g class="eyes-open">
+        <g class="eye"><ellipse cx="78" cy="100" rx="7" ry="9" fill="#3d2f3a"/><circle cx="80.5" cy="97" r="2.6" fill="#fff"/></g>
+        <g class="eye"><ellipse cx="122" cy="100" rx="7" ry="9" fill="#3d2f3a"/><circle cx="124.5" cy="97" r="2.6" fill="#fff"/></g>
+      </g>
+      <g class="eyes-happy" fill="none" stroke="#3d2f3a" stroke-width="4" stroke-linecap="round">
+        <path d="M70 103 q8 -11 16 0"/>
+        <path d="M114 103 q8 -11 16 0"/>
+      </g>
+      <ellipse cx="63" cy="115" rx="9" ry="5.5" fill="#ff9fb5" opacity="0.75"/>
+      <ellipse cx="137" cy="115" rx="9" ry="5.5" fill="#ff9fb5" opacity="0.75"/>
+          <ellipse cx="100" cy="121" rx="6" ry="7" fill="#3d2f3a"/>
+          <ellipse cx="100" cy="124" rx="3.4" ry="3" fill="#ff9fb5"/>
+          <g transform="translate(100 45)">
+          <path d="M-24 0 L-25 -22 L-12 -9 L0 -27 L12 -9 L25 -22 L24 0 Z" fill="#ffd166" stroke="#e0a21a" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="0" cy="-8" r="3.5" fill="#ff6f91"/><circle cx="-14" cy="-6" r="2.6" fill="#7bdff2"/><circle cx="14" cy="-6" r="2.6" fill="#7bdff2"/></g>
+        </g></g></svg></g>
+</g></svg>
