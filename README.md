@@ -44,6 +44,10 @@ Double-click `add-to-start-menu.bat` once. After that, press the Windows key, ty
 
 If you move the project folder, run the script again. To undo it, right-click Desk Pet in the Start menu, choose **Open file location**, and delete the shortcut.
 
+### Keep it on the taskbar
+
+Turn on **Show Desk Pet on the taskbar** in Settings (or in the right-click menu). To keep the icon there after you quit, right-click it on the taskbar and choose **Pin to taskbar**. Windows does not let apps pin themselves, so that last step is yours. When running from source, the label on hover may say "Electron"; the installed app says "Desk Pet".
+
 ## Getting an API key
 
 The chat needs a Claude API key. The API is paid per use and is billed separately from a Claude subscription, so a Claude plan on its own does not include it.
@@ -78,6 +82,7 @@ main.js              windows, tray, settings storage, Claude API calls
 preload.js           the safe bridge between the windows and main.js
 start.bat            installs what is needed and starts the pet
 add-to-start-menu.bat  adds Desk Pet to Windows search
+scripts/start-menu.js  creates the shortcut for add-to-start-menu.bat
 renderer/
   pets.js            draws the pets and accessories (add new ones here)
   pets.css           pet animations

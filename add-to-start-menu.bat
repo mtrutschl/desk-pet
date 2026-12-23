@@ -19,10 +19,10 @@ rem Loading the electron package downloads the program itself if it is missing.
 node -e "require('electron')"
 if errorlevel 1 goto failed
 
-set "PET_DIR=%CD%"
-powershell -NoProfile -Command "$ErrorActionPreference = 'Stop'; $dir = $env:PET_DIR; $s = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath('Programs')) 'Desk Pet.lnk')); $s.TargetPath = Join-Path $dir 'node_modules\electron\dist\electron.exe'; $s.Arguments = '.'; $s.WorkingDirectory = $dir; $s.IconLocation = Join-Path $dir 'assets\icon.ico'; $s.Description = 'Desk Pet'; $s.Save()"
+node_modules\electron\dist\electron.exe scripts\start-menu.js
 if errorlevel 1 goto failed
 echo Done! Press the Windows key, type "Desk Pet", and press Enter.
+echo To keep it on the taskbar, right-click it in the search results and choose "Pin to taskbar".
 pause
 exit /b 0
 

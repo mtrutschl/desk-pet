@@ -80,6 +80,7 @@ function render() {
   if (document.activeElement !== $('name')) $('name').value = config.name;
   if (document.activeElement !== $('note')) $('note').value = config.customNote;
   $('model').value = config.model;
+  $('taskbar').checked = config.showInTaskbar;
   $('login').checked = config.openAtLogin;
 
   const status = $('keyStatus');
@@ -104,6 +105,7 @@ $('note').addEventListener('input', () => {
   noteTimer = setTimeout(() => save({ customNote: $('note').value }), 500);
 });
 $('model').addEventListener('change', () => save({ model: $('model').value }));
+$('taskbar').addEventListener('change', () => save({ showInTaskbar: $('taskbar').checked }));
 $('login').addEventListener('change', () => save({ openAtLogin: $('login').checked }));
 $('resetPos').addEventListener('click', () => window.deskpet.resetPosition());
 

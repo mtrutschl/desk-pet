@@ -10,6 +10,10 @@ const SIZES = { small: 110, medium: 150, large: 200 };
 const CHAT = { width: 350, height: 470 };
 const MARGIN = 16;
 
+// Windows uses this id to match the running app to its shortcuts and taskbar pin.
+// It must match build.appId in package.json and the id in scripts/start-menu.js.
+const APP_ID = app.isPackaged ? 'com.deskpet.app' : 'com.deskpet.app.source';
+
 const PETS = ['cat', 'dog', 'bunny', 'ghost'];
 const ACCESSORIES = ['none', 'bow', 'hat', 'glasses', 'flower', 'crown'];
 const PERSONALITIES = {
@@ -32,6 +36,7 @@ const DEFAULTS = {
   position: null, // null = top-right corner
   theme: 'strawberry',
   model: MODELS[0],
+  showInTaskbar: false,
   openAtLogin: false
 };
 
@@ -81,6 +86,7 @@ function sanitize(patch) {
   if (patch.size in SIZES) out.size = patch.size;
   if (THEMES.includes(patch.theme)) out.theme = patch.theme;
   if (MODELS.includes(patch.model)) out.model = patch.model;
+  if (typeof patch.showInTaskbar === 'boolean') out.showInTaskbar = patch.showInTaskbar;
   if (typeof patch.openAtLogin === 'boolean') out.openAtLogin = patch.openAtLogin;
   return out;
 }
@@ -154,6 +160,21 @@ const webPreferences = () => ({
   nodeIntegration: false
 });
 
+// When running from source, tell Windows which icon to use and how to start the app
+// from a taskbar pin. Otherwise a pin would open plain Electron. (The hover label
+// can still say "Electron", because Windows reads that from electron.exe.)
+// The installed app gets all this from its own shortcut.
+function setTaskbarDetails(win) {
+  if (app.isPackaged) return;
+  win.setAppDetails({
+    appId: APP_ID,
+    appIconPath: path.join(__dirname, 'assets', 'icon.ico'),
+    appIconIndex: 0,
+    relaunchCommand: `"${process.execPath}" "${__dirname}"`,
+    relaunchDisplayName: 'Desk Pet'
+  });
+}
+
 function createPetWindow() {
   petWin = new BrowserWindow({
     ...petBounds(),
@@ -164,12 +185,14 @@ function createPetWindow() {
     minimizable: false,
     fullscreenable: false,
     hasShadow: false,
-    skipTaskbar: true,
+    skipTaskbar: !config.showInTaskbar,
     alwaysOnTop: true,
     title: 'Desk Pet',
+    icon: path.join(__dirname, 'assets', 'icon.ico'),
     webPreferences: webPreferences()
   });
   petWin.setAlwaysOnTop(true, 'screen-saver');
+  setTaskbarDetails(petWin);
   petWin.loadFile(path.join(__dirname, 'renderer', 'pet.html'));
   petWin.on('closed', () => {
     petWin = null;
@@ -229,6 +252,7 @@ function openSettings() {
     icon: path.join(__dirname, 'assets', 'icon.png'),
     webPreferences: webPreferences()
   });
+  setTaskbarDetails(settingsWin);
   settingsWin.setMenuBarVisibility(false);
   settingsWin.loadFile(path.join(__dirname, 'renderer', 'settings.html'));
   settingsWin.on('closed', () => {
@@ -257,6 +281,7 @@ function applyConfig(patch) {
     petWin.setBounds(petBounds());
     if (chatWin && chatWin.isVisible()) chatWin.setBounds(chatBounds());
   }
+  if ('showInTaskbar' in patch && petWin) petWin.setSkipTaskbar(!config.showInTaskbar);
   if ('openAtLogin' in patch && app.isPackaged) {
     app.setLoginItemSettings({ openAtLogin: config.openAtLogin });
   }
@@ -291,6 +316,12 @@ function menuTemplate() {
       }))
     },
     { label: 'Back to top-right corner', click: resetPosition },
+    {
+      label: 'Show on the taskbar',
+      type: 'checkbox',
+      checked: config.showInTaskbar,
+      click: () => applyConfig({ showInTaskbar: !config.showInTaskbar })
+    },
     { type: 'separator' },
     { label: 'Quit Desk Pet', click: () => app.quit() }
   ];
@@ -438,6 +469,8 @@ function registerIpc() {
 }
 
 // ---------- start ----------
+
+app.setAppUserModelId(APP_ID);
 
 if (!app.requestSingleInstanceLock()) {
   app.quit();
